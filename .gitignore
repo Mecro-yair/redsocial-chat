@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 *.db
 .env
+# copias de seguridad: contienen mensajes privados y hashes
+backup_*.sql
+backups/
