@@ -44,6 +44,11 @@ erDiagram
 
 `PK` clave primaria · `FK` clave foránea · `UK` valor único.
 
+# Modelo entidad-relación (MER) EN WORKBENCH
+
+<img width="1367" height="757" alt="Captura de pantalla 2026-12-26 220027" src="https://github.com/user-attachments/assets/f1900ed6-fea6-4e27-a083-c7399c8c5fdb" />
+
+
 ## Entidades
 
 | Entidad | Qué representa |
