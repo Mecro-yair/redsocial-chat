@@ -8,7 +8,6 @@ Un índice acelera las lecturas pero hace más lentas las escrituras (cada `INSE
 
 | Tabla | Índice | Columnas | Único | Para qué sirve |
 |---|---|---|---|---|
-| `conversaciones` | `idx_conversaciones_creador_id` | `conversaciones_creador_id` | No | Necesario para la clave foránea del creador y para «conversaciones creadas por X». |
 | `conversaciones` | `PRIMARY` | `conversaciones_id` | Sí | Búsqueda por identificador y orden natural de las filas. |
 | `conversaciones` | `uq_conversaciones_clave_directa` | `conversaciones_clave_directa` | Sí | Garantiza un solo chat directo por pareja y busca «¿ya existe el chat entre A y B?». |
 | `mensajes` | `fk_mensajes_participantes` | `mensajes_conversacion_id`, `mensajes_remitente_id` | No | Lo crea MariaDB automáticamente para la clave foránea compuesta (conversación, remitente). |

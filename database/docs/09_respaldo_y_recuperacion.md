@@ -30,7 +30,7 @@ Si la base existe, la copia la reemplaza (el dump incluye `DROP TABLE` de cada t
 
 ## Qué se comprobó
 
-En MariaDB 10.11: copia → **borrar la base completa** → restaurar. Después de restaurar volvían los mismos datos (mismo número de usuarios y mensajes) y las 16 restricciones (claves, `UNIQUE`, claves foráneas y `CHECK`).
+En MariaDB 10.11: copia → **borrar la base completa** → restaurar. Después de restaurar volvían los mismos datos (mismo número de usuarios y mensajes) y las 15 restricciones (claves, `UNIQUE`, claves foráneas y `CHECK`).
 
 ## Los usuarios y permisos no van en la copia
 

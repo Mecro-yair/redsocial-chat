@@ -12,14 +12,13 @@ usuarios (
 conversaciones (
   conversaciones_id PK,
   conversaciones_tipo, conversaciones_titulo, conversaciones_clave_directa UK,
-  conversaciones_creador_id FK → usuarios(usuarios_id),
   conversaciones_fecha_creacion
 )
 
 participantes (
   participantes_conversacion_id PK FK → conversaciones(conversaciones_id),
   participantes_usuario_id         PK FK → usuarios(usuarios_id),
-  participantes_fecha_union, participantes_fecha_ultima_lectura, participantes_fecha_salida
+  participantes_rol, participantes_fecha_union, participantes_fecha_ultima_lectura, participantes_fecha_salida
 )
 
 mensajes (

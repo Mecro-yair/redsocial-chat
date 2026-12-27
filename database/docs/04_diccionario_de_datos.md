@@ -4,7 +4,7 @@ Base de datos `redsocial` · motor MariaDB 10.11.14 · generado a partir de la b
 
 Todas las columnas siguen el estándar `<tabla>_<atributo>` (ver [01_estandar_de_nombres.md](01_estandar_de_nombres.md)). Los tipos se muestran como los reporta MariaDB; en MySQL 8 algunos se escriben distinto (por ejemplo `int unsigned` en vez de `int(10) unsigned`).
 
-**Resumen:** `usuarios` (8 columnas), `conversaciones` (6 columnas), `participantes` (5 columnas), `mensajes` (7 columnas).
+**Resumen:** `usuarios` (8 columnas), `conversaciones` (5 columnas), `participantes` (6 columnas), `mensajes` (7 columnas).
 
 
 ## Tabla `usuarios`
@@ -42,8 +42,7 @@ Conversaciones de chat, de dos personas (`directa`) o de grupo (`grupo`).
 | 2 | `conversaciones_tipo` | `enum('directa','grupo')` | No | 'directa' | — | `directa` = chat entre dos personas, `grupo` = chat de grupo. |
 | 3 | `conversaciones_titulo` | `varchar(100)` | Sí | NULL | — | Título del grupo. Obligatorio en grupos; NULL en chats directos. |
 | 4 | `conversaciones_clave_directa` | `varchar(25)` | Sí | NULL | UNIQUE | Clave `idMenor-idMayor` de los dos participantes (ej. `1-2`). Evita chats directos duplicados. NULL en grupos. |
-| 5 | `conversaciones_creador_id` | `int(10) unsigned` | No | — | FK → usuarios.usuarios_id | Usuario que creó la conversación. |
-| 6 | `conversaciones_fecha_creacion` | `datetime` | No | current_timestamp() | — | Fecha y hora de creación. |
+| 5 | `conversaciones_fecha_creacion` | `datetime` | No | current_timestamp() | — | Fecha y hora de creación. |
 
 **Restricciones**
 
@@ -52,19 +51,19 @@ Conversaciones de chat, de dos personas (`directa`) o de grupo (`grupo`).
 | `pk_conversaciones` | PK | `(conversaciones_id)` | Clave primaria. |
 | `uq_conversaciones_clave_directa` | UNIQUE | `(conversaciones_clave_directa)` | Solo un chat directo por pareja de usuarios (NULL se puede repetir: los grupos). |
 | `ck_conversaciones_campos_por_tipo` | CHECK | `conversaciones_tipo = 'directa' and conversaciones_clave_directa is not null and conversaciones_titulo is null or conversaciones_tipo = 'grupo' and conversaciones_clave_directa is null and conversaciones_titulo is not null` | Directo: con clave_directa y sin título. Grupo: con título y sin clave_directa. |
-| `fk_conversaciones_usuarios` | FK | `(conversaciones_creador_id) → usuarios(usuarios_id) · ON DELETE RESTRICT` | El creador debe ser un usuario existente. |
 
 ## Tabla `participantes`
 
-Tabla puente N:M entre `usuarios` y `conversaciones`: dice quién pertenece a cada conversación, cuándo leyó por última vez y si ya salió.
+Tabla puente N:M entre `usuarios` y `conversaciones`: dice quién pertenece a cada conversación, con qué rol, cuándo leyó por última vez y si ya salió.
 
 | # | Columna | Tipo | ¿Nulo? | Por defecto | Clave | Descripción |
 |---|---|---|---|---|---|---|
 | 1 | `participantes_conversacion_id` | `int(10) unsigned` | No | — | PK, FK → conversaciones.conversaciones_id | Conversación a la que pertenece el participante. |
 | 2 | `participantes_usuario_id` | `int(10) unsigned` | No | — | PK, FK → usuarios.usuarios_id | Usuario que participa en la conversación. |
-| 3 | `participantes_fecha_union` | `datetime` | No | current_timestamp() | — | Fecha y hora en que entró a la conversación. |
-| 4 | `participantes_fecha_ultima_lectura` | `datetime` | Sí | NULL | — | Última vez que el usuario leyó esta conversación. NULL = nunca. Sirve para contar mensajes no leídos. |
-| 5 | `participantes_fecha_salida` | `datetime` | Sí | NULL | — | Fecha y hora en que salió. NULL = sigue dentro. La fila no se borra para conservar el historial. |
+| 3 | `participantes_rol` | `enum('miembro','admin')` | No | 'miembro' | — | `admin` administra el grupo; `miembro` es un participante común. En chats directos todos son `miembro`. |
+| 4 | `participantes_fecha_union` | `datetime` | No | current_timestamp() | — | Fecha y hora en que entró a la conversación. |
+| 5 | `participantes_fecha_ultima_lectura` | `datetime` | Sí | NULL | — | Última vez que el usuario leyó esta conversación. NULL = nunca. Sirve para contar mensajes no leídos. |
+| 6 | `participantes_fecha_salida` | `datetime` | Sí | NULL | — | Fecha y hora en que salió. NULL = sigue dentro. La fila no se borra para conservar el historial. |
 
 **Restricciones**
 
@@ -103,3 +102,4 @@ Mensajes enviados dentro de una conversación por uno de sus participantes.
 |---|---|
 | `conversaciones_tipo` | `directa`, `grupo` |
 | `usuarios_activo` | `0` (inactivo), `1` (activo) |
+| `participantes_rol` | `miembro`, `admin` |

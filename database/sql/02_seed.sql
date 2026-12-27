@@ -6,9 +6,9 @@ INSERT INTO usuarios (usuarios_nombre_usuario, usuarios_correo, usuarios_clave_h
   ('sam',   'sam@mail.com',   'hash_de_ejemplo_2', 'Sam'),
   ('lucia', 'lucia@mail.com', 'hash_de_ejemplo_3', 'Lu');
 
--- Chat directo Alex (1) <-> Sam (2), creado por Alex
-INSERT INTO conversaciones (conversaciones_tipo, conversaciones_clave_directa, conversaciones_creador_id)
-VALUES ('directa', '1-2', 1);                                              -- id 1
+-- Chat directo Alex (1) <-> Sam (2)
+INSERT INTO conversaciones (conversaciones_tipo, conversaciones_clave_directa)
+VALUES ('directa', '1-2');                                              -- id 1
 INSERT INTO participantes (participantes_conversacion_id, participantes_usuario_id) VALUES (1, 1), (1, 2);
 
 INSERT INTO mensajes (mensajes_conversacion_id, mensajes_remitente_id, mensajes_texto, mensajes_fecha_creacion) VALUES
@@ -21,9 +21,11 @@ UPDATE participantes SET participantes_fecha_ultima_lectura = '2026-12-23 09:01:
 UPDATE participantes SET participantes_fecha_ultima_lectura = '2026-12-23 09:02:30'
  WHERE participantes_conversacion_id = 1 AND participantes_usuario_id = 1;
 
--- Grupo con los tres, creado por Alex
-INSERT INTO conversaciones (conversaciones_tipo, conversaciones_titulo, conversaciones_creador_id)
-VALUES ('grupo', 'Proyecto APIs', 1);                                     -- id 2
-INSERT INTO participantes (participantes_conversacion_id, participantes_usuario_id) VALUES (2, 1), (2, 2), (2, 3);
+-- Grupo con los tres
+INSERT INTO conversaciones (conversaciones_tipo, conversaciones_titulo)
+VALUES ('grupo', 'Proyecto APIs');                                     -- id 2
+-- Alex crea el grupo y queda como admin; los demás entran como miembro
+INSERT INTO participantes (participantes_conversacion_id, participantes_usuario_id, participantes_rol)
+VALUES (2, 1, 'admin'), (2, 2, 'miembro'), (2, 3, 'miembro');
 INSERT INTO mensajes (mensajes_conversacion_id, mensajes_remitente_id, mensajes_texto, mensajes_fecha_creacion) VALUES
   (2, 3, 'Bienvenidos al grupo', '2026-12-23 10:00:00');

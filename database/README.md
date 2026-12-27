@@ -13,7 +13,7 @@ database/
 ├── examples/
 │   └── queries.sql                   # consultas de práctica
 ├── tests/
-│   └── run_tests.py                  # 21 pruebas automáticas
+│   └── run_tests.py                  # 23 pruebas automáticas
 └── docs/
     ├── 01_estandar_de_nombres.md
     ├── 02_modelo_entidad_relacion.md
@@ -56,7 +56,7 @@ Para correr las pruebas: `pip install pymysql` y `python tests/run_tests.py`.
 
 ## Qué se verificó
 
-Todo se ejecutó en **MariaDB 10.11**: el esquema y los datos, las consultas de práctica, las 21 pruebas (21 aprobadas), los permisos de cada usuario, la elección de índices con 200 000 mensajes y la copia y restauración. El diccionario de datos se generó desde la base real.
+Todo se ejecutó en **MariaDB 10.11**: el esquema y los datos, las consultas de práctica, las 23 pruebas (23 aprobadas), los permisos de cada usuario, la elección de índices con 200 000 mensajes y la copia y restauración. El diccionario de datos se generó desde la base real.
 
 ## Pendiente
 

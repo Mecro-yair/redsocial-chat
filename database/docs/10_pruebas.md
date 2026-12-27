@@ -13,9 +13,11 @@ El programa crea una base temporal `redsocial_test` (**no toca tu base `redsocia
 
 ## Resultado verificado
 
-En MariaDB 10.11: **21 pruebas, 21 aprobadas**.
+En MariaDB 10.11: **23 pruebas, 23 aprobadas**.
 
-Para comprobar que las pruebas realmente detectan errores, se ejecutaron contra una copia del esquema **sin** `ck_mensajes_texto_longitud` y sin `uq_conversaciones_clave_directa`: fallaron exactamente T05, T11 y T12, que dependen de esas reglas.
+Para comprobar que las pruebas realmente detectan errores, se ejecutaron contra una copia del esquema **sin** `ck_mensajes_texto_longitud` y sin `uq_conversaciones_clave_directa`: fallaron exactamente T05, T10 y T11, que dependen de esas reglas.
+
+También se probó una copia donde `participantes_rol` es texto libre (`VARCHAR`) en vez de `ENUM`: falló exactamente T18.
 
 ## Checklist
 
@@ -32,15 +34,15 @@ Para comprobar que las pruebas realmente detectan errores, se ejecutaron contra 
 | T07 | grupo con `clave_directa` | `ck_conversaciones_campos_por_tipo` |
 | T08 | grupo sin título | `ck_conversaciones_campos_por_tipo` |
 | T09 | chat directo con título | `ck_conversaciones_campos_por_tipo` |
-| T10 | conversación creada por un usuario inexistente | `fk_conversaciones_usuarios` |
-| T11 | mensaje vacío | `ck_mensajes_texto_longitud` |
-| T12 | mensaje de más de 4000 caracteres | `ck_mensajes_texto_longitud` |
-| T13 | mensaje de quien no es participante | `fk_mensajes_participantes` |
-| T14 | mensaje en una conversación inexistente | `fk_mensajes_participantes` |
-| T15 | participante con usuario inexistente | `fk_participantes_usuarios` |
-| T16 | participante repetido | clave primaria de `participantes` |
-| T17 | `fecha_salida` anterior a `fecha_union` | `ck_participantes_salida_posterior_a_union` |
-| T18 | borrar un usuario con historial | `fk_participantes_usuarios`, `fk_conversaciones_usuarios` |
+| T10 | mensaje vacío | `ck_mensajes_texto_longitud` |
+| T11 | mensaje de más de 4000 caracteres | `ck_mensajes_texto_longitud` |
+| T12 | mensaje de quien no es participante | `fk_mensajes_participantes` |
+| T13 | mensaje en una conversación inexistente | `fk_mensajes_participantes` |
+| T14 | participante con usuario inexistente | `fk_participantes_usuarios` |
+| T15 | participante repetido | clave primaria de `participantes` |
+| T16 | `fecha_salida` anterior a `fecha_union` | `ck_participantes_salida_posterior_a_union` |
+| T17 | borrar un usuario con historial | `fk_participantes_usuarios` |
+| T18 | rol inválido en `participantes` (no existe `dueno`) | `ENUM` de `participantes_rol` |
 
 ### Casos que deben funcionar
 
@@ -49,6 +51,8 @@ Para comprobar que las pruebas realmente detectan errores, se ejecutaron contra 
 | T19 | Guardar y leer emojis y acentos (`utf8mb4`) |
 | T20 | Crear varios grupos (el `clave_directa` en `NULL` se puede repetir) |
 | T21 | Borrar una conversación borra sus participantes y mensajes (cascada) |
+| T22 | El seed deja a Alex como `admin` del grupo y a los demás como `miembro` |
+| T23 | El rol por defecto es `miembro` (el seed no lo indica en el chat directo) |
 
 ## Pruebas manuales
 

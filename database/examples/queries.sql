@@ -36,8 +36,8 @@ SELECT conversaciones_id FROM conversaciones WHERE conversaciones_clave_directa 
 
 -- 4) Crear un chat directo entre Sam (2) y Lucía (3), todo o nada
 START TRANSACTION;
-  INSERT INTO conversaciones (conversaciones_tipo, conversaciones_clave_directa, conversaciones_creador_id)
-  VALUES ('directa', '2-3', 2);
+  INSERT INTO conversaciones (conversaciones_tipo, conversaciones_clave_directa)
+  VALUES ('directa', '2-3');
   SET @nueva = LAST_INSERT_ID();
   INSERT INTO participantes (participantes_conversacion_id, participantes_usuario_id)
   VALUES (@nueva, 2), (@nueva, 3);
@@ -60,3 +60,11 @@ SELECT u.usuarios_nombre_usuario, p.participantes_fecha_union
 FROM participantes p
 JOIN usuarios u ON u.usuarios_id = p.participantes_usuario_id
 WHERE p.participantes_conversacion_id = 2 AND p.participantes_fecha_salida IS NULL;
+
+-- 9) Administradores activos de un grupo
+SELECT u.usuarios_nombre_usuario
+FROM participantes p
+JOIN usuarios u ON u.usuarios_id = p.participantes_usuario_id
+WHERE p.participantes_conversacion_id = 2
+  AND p.participantes_rol = 'admin'
+  AND p.participantes_fecha_salida IS NULL;

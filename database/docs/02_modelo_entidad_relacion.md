@@ -5,7 +5,6 @@ erDiagram
     usuarios ||--o{ participantes : "participa"
     conversaciones ||--o{ participantes : "tiene"
     participantes ||--o{ mensajes : "envía"
-    usuarios ||--o{ conversaciones : "crea"
 
     usuarios {
         int usuarios_id PK
@@ -22,12 +21,12 @@ erDiagram
         enum conversaciones_tipo
         varchar conversaciones_titulo
         varchar conversaciones_clave_directa UK
-        int conversaciones_creador_id FK
         datetime conversaciones_fecha_creacion
     }
     participantes {
         int participantes_conversacion_id PK, FK
         int participantes_usuario_id PK, FK
+        enum participantes_rol
         datetime participantes_fecha_union
         datetime participantes_fecha_ultima_lectura
         datetime participantes_fecha_salida
@@ -58,7 +57,6 @@ erDiagram
 
 | Relación | Cardinalidad | Lectura |
 |---|---|---|
-| `usuarios` – `conversaciones` (crea) | 1:N | Un usuario crea 0 o más conversaciones. Cada conversación tiene exactamente un creador. |
 | `usuarios` – `participantes` | 1:N | Un usuario puede participar en 0 o más conversaciones. |
 | `conversaciones` – `participantes` | 1:N | Una conversación tiene varios participantes (exactamente 2 en un chat directo). |
 | `participantes` – `mensajes` | 1:N | Un participante envía 0 o más mensajes. Cada mensaje lo envía exactamente un participante. |
@@ -67,5 +65,23 @@ erDiagram
 ## Decisión importante
 
 `mensajes` se relaciona con `participantes` y **no directamente con `usuarios`**. Así la clave foránea compuesta `(mensajes_conversacion_id, mensajes_remitente_id)` impide que alguien envíe un mensaje a una conversación en la que no participa.
+
+## Relaciones (claves foráneas)
+
+La base tiene **exactamente 3 relaciones**, y cada una cumple una función distinta:
+
+| Relación | Para qué existe |
+|---|---|
+| `participantes` → `conversaciones` | Un participante pertenece a una conversación que existe. Al borrarla se borran sus participantes. |
+| `participantes` → `usuarios` | Un participante es un usuario que existe. Impide borrar un usuario con historial. |
+| `mensajes` → `participantes` (compuesta: conversación + remitente) | Un mensaje lo envía alguien que participa en **esa** conversación. |
+
+### Relaciones que NO existen a propósito
+
+| Relación que no hay | Por qué sobraría |
+|---|---|
+| `mensajes` → `conversaciones` | Ya está incluida en la clave compuesta hacia `participantes`, que contiene la conversación. |
+| `mensajes` → `usuarios` | El remitente ya se relaciona con `usuarios` a través de `participantes`. Otra relación directa diría lo mismo dos veces. |
+| `conversaciones` → `usuarios` (quién creó la conversación) | No es necesaria para el funcionamiento del chat. Se quitó. |
 
 > Diagrama generado por Workbench: **Database → Reverse Engineer**. Si lo exportas (File → Export → Export as PNG), guárdalo en `docs/img/` y enlázalo aquí.
